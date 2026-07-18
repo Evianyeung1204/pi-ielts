@@ -1,0 +1,30 @@
+#!/bin/bash
+# IELTS 雅思教练 — 入口脚本
+# 用法：ielts [可选的初始消息]
+
+set -e
+
+IELTS_HOME="${IELTS_HOME:-$HOME/.ielts-assistant}"
+PKG_DIR="$HOME/pi-ielts"
+
+# 确保记忆目录存在
+mkdir -p "$HOME/.pi-ielts/memory"
+
+exec pi \
+  --name "IELTS 教练" \
+  --no-extensions \
+  --no-skills \
+  --no-context-files \
+  --no-prompt-templates \
+  --no-themes \
+  --no-builtin-tools \
+  --tools "read,write,edit,bash,remember,recall" \
+  --skill "$PKG_DIR/skills/ielts" \
+  --skill "$PKG_DIR/skills/ielts-reading" \
+  --skill "$PKG_DIR/skills/ielts-listening" \
+  --skill "$PKG_DIR/skills/ielts-writing" \
+  --skill "$PKG_DIR/skills/ielts-speaking" \
+  --skill "$PKG_DIR/skills/ielts-review" \
+  -e "$PKG_DIR/extensions/ielts.ts" \
+  --system-prompt "$(cat "$PKG_DIR/SYSTEM.md")" \
+  "$@"

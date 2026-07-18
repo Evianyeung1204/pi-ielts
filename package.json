@@ -1,0 +1,12 @@
+{
+  "name": "pi-ielts",
+  "version": "1.0.0",
+  "description": "IELTS 全科助手 — 听力 / 阅读 / 写作 / 口语四合一，基于 pi coding agent",
+  "keywords": ["pi-package", "ielts", "雅思"],
+  "author": "",
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions"],
+    "skills": ["./skills"]
+  }
+}

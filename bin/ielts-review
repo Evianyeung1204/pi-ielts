@@ -1,0 +1,25 @@
+#!/bin/bash
+# IELTS 复盘分析 — 独立进程，只读记忆 + 写报告
+# 用法：ielts-review
+# 产出：~/.pi-ielts/reports/YYYY-MM-DD.md
+
+set -e
+
+PKG_DIR="$HOME/pi-ielts"
+REPORT_DIR="$HOME/.pi-ielts/reports"
+mkdir -p "$REPORT_DIR"
+
+exec pi \
+  -p "执行复盘分析。先 recall 全部记忆，分析后 write 报告。" \
+  --name "IELTS 复盘分析" \
+  --no-extensions \
+  --no-skills \
+  --no-context-files \
+  --no-prompt-templates \
+  --no-themes \
+  --no-builtin-tools \
+  --tools "write,remember,recall" \
+  --skill "$PKG_DIR/skills/ielts-review/SKILL.md" \
+  -e "$PKG_DIR/extensions/ielts.ts" \
+  --system-prompt "$(cat "$PKG_DIR/SYSTEM_REVIEW.md")" \
+  "$@"
